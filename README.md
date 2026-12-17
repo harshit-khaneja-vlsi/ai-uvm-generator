@@ -1,22 +1,44 @@
 # UVM Testbench Generator
-Spec-driven generator that emits a UVM environment skeleton from a
-JSON DUT specification: interface, transaction (DUT inputs `rand`),
-driver, monitor, scoreboard with coverpoints, agent/env, random
-sequence, test and tb_top. Includes a coverage-feedback helper that
-reads a coverage report ({bin: hits}) and ranks unhit bins into
-next-sequence suggestions - the hook where a heuristic/LLM policy
-plugs in to close coverage iteratively.
 
-Stdlib-only Python (dataclass validation, string templates); no
-third-party dependencies.
+Small Python tool. Give it a JSON spec of a DUT (name, clock,
+reset, signals), it generates basic UVM files: interface,
+transaction, driver, monitor, scoreboard, env, test, tb_top.
+
+I made this because writing same UVM boilerplate again and again
+was taking lot of time. Generated code is a starting skeleton,
+protocol specific parts still need manual work.
+
+## How I divided it
+
+| File | What it does |
+|---|---|
+| `src/uvm_gen.py` | top file / CLI, joins everything |
+| `src/spec.py` | Signal and Spec classes, input checking |
+| `src/templates.py` | SystemVerilog templates |
+| `src/generator.py` | generate() + coverage feedback helper |
+
+```
+ spec.json --> spec.py (check input) --> generator.py
+                                            |
+                                     templates.py
+                                            |
+                                            v
+                              generated .sv files
+```
+
+Only Python standard library is used, no extra packages.
+Coverage feedback part reads a `{bin: hits}` report and lists
+bins which are not hit yet, so next sequence can target them.
 
 ## Run
-    make test       # unit tests
-    make gen        # generate env for examples/sync_fifo_spec.json
 
-## Measured results (see sim.log)
+    make test    # unit tests
+    make gen     # generate for examples/sync_fifo_spec.json
+
+## Result (from sim.log)
+
 | Metric | Value |
 |---|---|
 | Unit tests | 3/3 passed |
-| Files generated for sync-FIFO example | 8 files, 171 lines |
-| Generation time | ~1.3 ms |
+| Files generated for sync FIFO example | 8 files, 171 lines |
+| Generation time | around 1 ms |
