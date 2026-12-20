@@ -1,0 +1,1 @@
+{"clock":"clk","dut":"sync_fifo","num_txns":500,"reset":"rst_n","signals":[{"dir":"input","name":"wr_en","width":1},{"dir":"input","name":"rd_en","width":1},{"dir":"input","name":"wr_data","width":32},{"dir":"output","name":"rd_data","width":32},{"dir":"output","name":"full","width":1},{"dir":"output","name":"empty","width":1}]}

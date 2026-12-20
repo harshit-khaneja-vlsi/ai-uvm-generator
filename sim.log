@@ -1,0 +1,24 @@
+python3 -m unittest discover -s tests -v
+test_coverage_feedback (test_uvm_gen.TestGenerate.test_coverage_feedback) ... ok
+test_example_generates_all_files (test_uvm_gen.TestGenerate.test_example_generates_all_files) ... ok
+test_invalid_specs_rejected (test_uvm_gen.TestGenerate.test_invalid_specs_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+python3 src/uvm_gen.py examples/sync_fifo_spec.json examples/generated
+{
+  "files": [
+    "sync_fifo_driver.sv",
+    "sync_fifo_env.sv",
+    "sync_fifo_if.sv",
+    "sync_fifo_monitor.sv",
+    "sync_fifo_pkg.sv",
+    "sync_fifo_scoreboard.sv",
+    "sync_fifo_txn.sv",
+    "tb_top.sv"
+  ],
+  "total_lines": 171,
+  "elapsed_ms": 0.88
+}
